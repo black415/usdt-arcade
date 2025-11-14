@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>USDT Mining Arcade</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Press Start 2P', cursive;
+      background: linear-gradient(to right, #1e1e2f, #0f0f1f);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      background: #ff0080;
+      text-align: center;
+      padding: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      justify-content: space-around;
+      background: #1a1a2e;
+      padding: 5px 0;
+    }
+    nav button {
+      background: #ff0080;
+      border: none;
+      color: #fff;
+      padding: 10px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    nav button:hover {
+      background: #ff33a1;
+    }
+    .tab {
+      flex: 1;
+      padding: 20px;
+      display: none;
+      overflow-y: auto;
+    }
+    .active { display: block; }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      text-align: center;
+      color: #00ffff;
+    }
+    .arcade-btn {
+      display: block;
+      margin: 10px auto;
+      padding: 15px 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      background: #ff00ff;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .arcade-btn:hover { background: #ff66ff; }
+    input[type="text"] {
+      width: 80%;
+      padding: 8px;
+      margin: 5px auto;
+      display: block;
+      border-radius: 5px;
+      border: none;
+      text-align: center;
+      font-family: inherit;
+    }
+    .leaderboard-item {
+      background: #222233;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 5px;
+      text-align: center;
+    }
+    .community-links a {
+      color: #00ffff;
+      text-decoration: none;
+      display: block;
+      margin: 5px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>USDT Mining Arcade</header>
+
+  <nav>
+    <button onclick="showTab('home')">Home</button>
+    <button onclick="showTab('friends')">Friends</button>
+    <button onclick="showTab('boosters')">Boosters</button>
+    <button onclick="showTab('leaderboard')">Leaderboard</button>
+    <button onclick="showTab('community')">Community</button>
+  </nav>
+
+  <div id="home" class="tab active">
+    <div class="section-title">💎 Mine USDT</div>
+    <button class="arcade-btn" onclick="mine()">⛏️ Start Mining</button>
+    <p id="mining-output" style="text-align:center;margin-top:10px;">Your mined USDT will appear here.</p>
+  </div>
+
+  <div id="friends" class="tab">
+    <div class="section-title">🤝 Invite Friends</div>
+    <input type="text" id="referral-link" value="https://t.me/YourBot?start=REF123" readonly>
+    <button class="arcade-btn" onclick="copyReferral()">Copy Link</button>
+    <p style="text-align:center;">Share this link with friends to earn more rewards!</p>
+  </div>
+
+  <div id="boosters" class="tab">
+    <div class="section-title">🚀 Boosters</div>
+    <button class="arcade-btn" onclick="buyBooster('x2')">Buy x2 Booster</button>
+    <button class="arcade-btn" onclick="buyBooster('x3')">Buy x3 Booster</button>
+    <p style="text-align:center;">Boost your mining speed!</p>
+  </div>
+
+  <div id="leaderboard" class="tab">
+    <div class="section-title">🏆 Leaderboard</div>
+    <div class="leaderboard-item">1. Alice - 120 USDT</div>
+    <div class="leaderboard-item">2. Bob - 95 USDT</div>
+    <div class="leaderboard-item">3. Charlie - 70 USDT</div>
+    <p style="text-align:center;">Compete with others to climb the ranks!</p>
+  </div>
+
+  <div id="community" class="tab">
+    <div class="section-title">🌐 Community</div>
+    <div class="community-links">
+      <a href="https://t.me/YourCommunity" target="_blank">Join our Telegram</a>
+      <a href="https://twitter.com/YourProject" target="_blank">Follow on Twitter</a>
+      <a href="https://discord.gg/YourDiscord" target="_blank">Join our Discord</a>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function showTab(tabId) {
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function mine() {
+      const mined = (Math.random() * 0.05).toFixed(4);
+      document.getElementById('mining-output').innerText = `You mined ${mined} USDT! 🎉`;
+    }
+
+    function copyReferral() {
+      const copyText = document.getElementById('referral-link');
+      copyText.select();
+      copyText.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      alert("Referral link copied!");
+    }
+
+    function buyBooster(type) {
+      alert(`You purchased ${type} booster! ⛏️`);
+    }
+  </script>
+</body>
+</html>
